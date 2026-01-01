@@ -1,0 +1,12 @@
+#shooting-stars-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Behind everything, including bg-stars if possible, or just above bg-stars */
+    pointer-events: none;
+    mix-blend-mode: screen;
+    /* Optional, nice for blending */
+}

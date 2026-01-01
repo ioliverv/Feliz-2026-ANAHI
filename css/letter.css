@@ -1,0 +1,74 @@
+.letter-container {
+    max-width: 800px;
+    padding: 3rem;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+    overflow-y: auto;
+    max-height: 80vh;
+    animation: fadeUp 1.5s ease-out;
+}
+
+.letter-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #ffd700;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.letter-content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #f0f0f0;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.letter-highlight {
+    color: #FFD1C9;
+    /* Rose Gold tint */
+    font-weight: 400;
+}
+
+.signature {
+    font-family: 'Parisienne', cursive;
+    font-size: 2.5rem;
+    color: #F8F8F8;
+    margin-top: 3rem;
+    transform: rotate(-5deg);
+    display: inline-block;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar for the letter */
+.letter-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.letter-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}

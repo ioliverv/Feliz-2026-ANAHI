@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💛FELIZ AÑO💛 ANAHI 💫2026💫</title>
+  <meta name="description" content="Un nuevo año empieza, empezamos este año nuevo juntos? 🥂 Oliver " />
+
+  <!-- Social Share (Open Graph) -->
+  <meta property="og:title" content="💛FELIZ AÑO💛 ANAHI 💫2026💫" />
+  <meta property="og:description" content="Un nuevo año empieza, empezamos este año nuevo juntos? 🥂 Oliver " />
+  <meta property="og:image" content="preview-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400&family=Parisienne&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Background Stars -->
+  <div id="bg-stars"></div>
+
+  <!-- Audio de fondo -->
+  <audio id="bg-music" loop>
+    <source src="song/music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Global Effects -->
+  <canvas id="fireworks-canvas"></canvas>
+  <div id="fireworks-text-container"></div>
+
+  <!-- Phase 0: The Countdown & Transition -->
+  <section id="phase-countdown" class="phase active">
+    <div class="countdown-container">
+      <div class="year-display">
+        <span class="digit">2</span>
+        <span class="digit">0</span>
+        <span class="digit">2</span>
+        <span class="digit" id="last-digit-container">
+          <span class="old-digit">5</span>
+          <span class="new-digit">6</span>
+          <!-- The Rope/Hook Visual -->
+          <div class="rope-container">
+            <div class="rope-line"></div>
+            <div class="rope-loop"></div>
+          </div>
+        </span>
+      </div>
+      <div class="timer" id="timer">00:00:10</div>
+      <p class="subtitle">Un nuevo comienzo...</p>
+      <button id="start-count-btn" class="glow-button">Pide un deseo ✨</button>
+    </div>
+  </section>
+
+  <!-- Phase 1: Starry Night -->
+  <section id="phase-stars" class="phase hidden">
+    <div class="sky-container">
+      <h1 class="instruction-text">
+        ¿Ya pensaste tus deseos? ✨<nav>(Toca las estrellas)</nav>
+      </h1>
+      <canvas id="star-canvas"></canvas>
+      <div id="message-container" class="message-container"></div>
+    </div>
+  </section>
+
+  <!-- Phase 2: Golden Cards -->
+  <section id="phase-cards" class="phase hidden">
+    <div class="content-wrapper">
+      <h2 class="cards-title">Para el 2026 🥂</h2>
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">🏛️</span>
+              <h3>Deseo #1</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Conocer museos juntos</p>
+              <span class="small-text">Conocer mas juntos</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">✈️</span>
+              <h3>Deseo #2</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Ir de vacaciones</p>
+              <span class="small-text">Escapar juntos</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">🎬</span>
+              <h3>Deseo #3</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Maratones de películas</p>
+              <span class="small-text">Con mucha botana</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">📚</span>
+              <h3>Deseo #4</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Aprender muchas cosas nuevas juntos</p>
+              <span class="small-text">Crecer contigo</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">💪</span>
+              <h3>Deseo #5</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Ir al gym juntos</p>
+              <span class="small-text">Motivándonos</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">💕</span>
+              <h3>Deseo #6</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Días solo tú y yo</p>
+              <span class="small-text">Sin interrupciones</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 7 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">🍳</span>
+              <h3>Deseo #7</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Cocinar juntos</p>
+              <span class="small-text">¿Se nos quemara el arroz?</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 8 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">🏘️</span>
+              <h3>Deseo #8</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Escapadas a pueblos mágicos</p>
+              <span class="small-text">Aventura de fin de semana</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 9 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">🎢</span>
+              <h3>Deseo #9</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Ir a Six Flags</p>
+              <span class="small-text">Gritar y reír juntos</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 10 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">🏎️</span>
+              <h3>Deseo #10</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Ir a los Karts</p>
+              <span class="small-text">¿Quién es más rápido?</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 11 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">💃</span>
+              <h3>Deseo #11</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Bailar juntos</p>
+              <span class="small-text">Sin importar cómo</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 12 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-icon">⭐</span>
+              <h3>Deseo #12</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Cumplir un sueño tuyo</p>
+              <span class="small-text">El que tú quieras</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="final-btn" class="glow-button">Que se haga realidad ✨</button>
+    </div>
+  </section>
+
+  <!-- Phase 2.5: Particle Text Transition -->
+  <section id="phase-particle" class="phase hidden">
+    <div id="particle-text-container">
+      <canvas id="particle-text-canvas"></canvas>
+      <div id="restart-container" class="hidden-fade">
+        <button id="song-btn" class="glow-button" style="display:none;">¿Escuchamos? 🎶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 3: Golden Scroll (Grand Finale) -->
+  <section id="phase-scroll" class="phase hidden">
+    <div class="scroll-wrapper">
+      <!-- Top Rod -->
+      <div class="scroll-rod top"></div>
+
+      <!-- Parchment Body -->
+      <div class="scroll-body">
+        <div class="scroll-content">
+          <h2>Feliz Año Nuevo ✨</h2>
+          <h3 class="scroll-name">ANAHI ❤️</h3>
+
+          <p>HelloooW, yo de nuevo jeje 😊</p>
+
+          <p>Quería desearte un hermoso inicio de año ✨</p>
+
+          <p>
+            Tal vez no lo pasamos completamente juntos,
+            ni lo terminamos del todo juntos, pero aun así quiero que este
+            nuevo año sea una historia diferente y nueva para los dos.
+          </p>
+
+          <p>
+            Quiero seguir conociéndote más y más, con ganas de que esto que
+            está empezando crezca mucho más entre nosotros.
+          </p>
+
+          <p>
+            Conocer tanto lo bueno como malo, qué te hace feliz y qué te pone triste,
+            cuáles son tus sueños y tus metas, tus miedos,
+            lo que te gusta, lo que te apasiona, en pocas palabras conocerte completamente 💛❤️,
+            para <span class="scroll-highlight">
+              enamorarme no solo de una parte de ti, sino de todo lo que te hace ser tú
+            </span>.
+          </p>
+
+
+          <p>
+            También quiero desearle lo mejor a tu familia y a todas las
+            personas que amas y aprecias 🤍
+          </p>
+
+          <p>
+            Que todo lo que te propongas este año lo logres, y ojalá pueda
+            estar a tu lado en cada momento, sea bueno o no tan bueno.
+          </p>
+
+          <p>
+            Te deseo un año lleno de cosas bonitas, tranquilidad y muchos
+            momentos para compartir ✨
+          </p>
+
+          <div class="scroll-signature">De Oliver 🎆💫</div>
+
+          <button id="scroll-next-btn" class="glow-button">
+            Imaginemos 2026 🥂
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Rod -->
+      <div class="scroll-rod bottom"></div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

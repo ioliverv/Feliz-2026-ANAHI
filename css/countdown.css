@@ -1,0 +1,178 @@
+.countdown-container {
+    text-align: center;
+    z-index: 20;
+    position: relative;
+}
+
+.year-display {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 15vw;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(to bottom, #ffffff 30%, #a0a0a0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 18vw;
+    line-height: 1.1;
+}
+
+#last-digit-container {
+    position: relative;
+    width: 0.8em;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.old-digit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Gradient: Rose Gold (Elegant & Warm) */
+    background: linear-gradient(to bottom, #FFD1C9 0%, #C97D84 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(201, 125, 132, 0.5));
+    transition: transform 0.6s cubic-bezier(0.6, -0.28, 0.735, 0.045);
+    z-index: 2;
+}
+
+.new-digit {
+    position: absolute;
+    top: -150%;
+    left: 0;
+    width: 100%;
+    color: #ffd700;
+    background: linear-gradient(to bottom, #ffd700 20%, #b8860b 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+    z-index: 1;
+    opacity: 0;
+}
+
+.timer {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    /* Much larger */
+    margin-top: -2rem;
+    /* Increased spacing top */
+    margin-bottom: 2rem;
+    /* Increased spacing bottom */
+    color: #FFFFFF;
+    /* Illuminated White */
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.5);
+    /* Strong Glow */
+    letter-spacing: 8px;
+    font-weight: 400;
+}
+
+.subtitle {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3.5rem;
+    color: #F8F8F8;
+    /* Pearl White */
+    margin-top: 1rem;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+}
+
+/* Animation Classes */
+.animate-rope-drop .rope-container {
+    top: -5vw;
+}
+
+.animate-pull-up .rope-container {
+    top: 100vh;
+    transition: top 0.5s ease-in;
+}
+
+/* Rope falls down too if visible, or just moves out */
+.animate-pull-up .old-digit {
+    transform: translateY(150vh) rotate(10deg);
+    transition: transform 0.6s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+/* Fall down easing */
+
+#last-digit-container.drop-in .new-digit {
+    top: 0;
+    opacity: 1;
+    transition: top 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+}
+
+/* Rope (Hidden but kept for logic/future) */
+.rope-container {
+    position: absolute;
+    top: -100vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+    transition: top 0.5s ease-out;
+}
+
+.rope-line {
+    width: 2px;
+    height: 100%;
+    background: #888;
+}
+
+.rope-loop {
+    width: 10vw;
+    height: 6vw;
+    border: 3px solid #888;
+    border-radius: 50%;
+    margin-top: -3vw;
+}
+
+@media (max-width: 768px) {
+    .year-display {
+        font-size: 22vw;
+        height: 30vw;
+        margin-bottom: 1rem;
+    }
+
+    .timer {
+        font-size: 15vw;
+        margin-top: 0;
+        margin-bottom: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 8vw;
+        margin-top: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    #start-count-btn {
+        margin-top: 10vw;
+        font-size: 1rem;
+        padding: 12px 30px;
+    }
+
+    .rope-loop {
+        width: 15vw;
+        height: 10vw;
+        margin-top: -5vw;
+    }
+
+    .animate-rope-drop .rope-container {
+        top: -7vw;
+    }
+}

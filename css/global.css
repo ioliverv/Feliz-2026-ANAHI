@@ -1,0 +1,123 @@
+/* Main Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    color: #f0f0f0;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1,
+.cards-title {
+    font-family: 'Playfair Display', serif;
+}
+
+.subtitle,
+.small-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+}
+
+/* Common Classes */
+/* Common Classes */
+.phase {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 1s ease;
+    opacity: 0;
+    transform: translateY(100vh);
+    /* Start below */
+    pointer-events: none;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phase.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+    z-index: 10;
+}
+
+.phase.hidden {
+    opacity: 0;
+    transform: translateY(-100vh);
+    /* Move up when hidden */
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Specific start state for initial phase */
+#phase-countdown:not(.hidden) {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.glow-button {
+    margin-top: 3rem;
+    padding: 15px 45px;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.05);
+    /* Glassy background */
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    /* Gold border */
+    color: #ffd700;
+    /* Gold text */
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    /* Elegant font */
+    border-radius: 50px;
+    /* Pill shape */
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 215, 0, 0.2),
+            transparent);
+    transition: 0.5s;
+}
+
+.glow-button:hover {
+    background: rgba(255, 215, 0, 0.15);
+    color: #fff;
+    border-color: #ffd700;
+    box-shadow:
+        0 0 20px rgba(255, 215, 0, 0.3),
+        0 0 40px rgba(255, 215, 0, 0.1),
+        inset 0 0 10px rgba(255, 215, 0, 0.1);
+    transform: translateY(-2px);
+    letter-spacing: 6px;
+    /* Expand text slightly */
+}
+
+.glow-button:hover::before {
+    left: 100%;
+}

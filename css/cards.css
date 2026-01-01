@@ -1,0 +1,372 @@
+/* Global Card Phase Styles - Allow Scroll */
+#phase-cards {
+    height: 100vh;
+    overflow: hidden;
+    /* Main container fixed */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* Align top so scroll starts correctly */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#phase-cards.active {
+    opacity: 1;
+}
+
+#phase-cards.active .content-wrapper {
+    animation: cards-enter 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes cards-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.content-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Enable Scroll */
+    padding: 2rem 1rem 6rem 1rem;
+    /* Extra padding at bottom for scrolling past button */
+    text-align: center;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff #1a1a2e;
+}
+
+/* Custom Scrollbar */
+.content-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content-wrapper::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+.content-wrapper::-webkit-scrollbar-thumb {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.9), inset 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.cards-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 3rem;
+    color: #ffffff;
+    /* Brilliant White */
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.4);
+    /* Strong white glow */
+}
+
+/* ... existing grid styles ... */
+
+.flip-card-front h3 {
+    margin-top: 1.5rem;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    /* Brilliant White */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    /* Glow for card text */
+}
+
+/* Grid Layout - Fixed 4 Columns as per Screenshot */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+/* Flip Card Container */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 350px;
+    /* Standard height matching image proportion */
+    perspective: 1000px;
+    cursor: pointer;
+    /* Floating Animation */
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Stagger floating for a more natural look */
+.flip-card:nth-child(even) {
+    animation-delay: 2s;
+}
+
+.flip-card:nth-child(3n) {
+    animation-delay: 1s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Inner Container */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front & Back Faces */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* Front Style - Matches Screenshot (Dark Blue, Gold Border, Corner Stars) */
+.flip-card-front {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: #ffd700;
+    overflow: hidden;
+    /* For shine effect */
+    position: relative;
+}
+
+/* Metallic Shine Effect */
+.flip-card-front::before {
+    content: '';
+    /* Replaces the top-left star implementation which was cheap */
+    /* ...wait, if I use ::before for shine, I lose the star. 
+       Let's use a new pseudo for shine or separate the star logic. 
+       Actually, I can use a background gradient for shine on hover or animation.
+    */
+}
+
+/* Revert that thought. I already have ::before and ::after for stars. 
+   I will add the shine as a background layer or box-shadow. 
+   Let's add a `shine` element logic via specific class? No, user wants generic CSS. 
+*/
+/* Let's try to add the shine to the .flip-card-inner::after instead? 
+   No, backface visibility issues.
+   Let's just enhance the border glowing and maybe a subtle background animation.
+*/
+
+.flip-card-front {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    /* Golden Glow Border with Illumination */
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4), inset 0 0 25px rgba(255, 215, 0, 0.15);
+    border: 2px solid rgba(255, 215, 0, 0.6);
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Hover Shine */
+.flip-card:hover .flip-card-inner {
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    /* Stronger white/blue glow on hover */
+}
+
+/* Re-asserting Stars (since I didn't break them) */
+.flip-card-front::before {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.2rem;
+    color: #ffd700;
+    opacity: 0.8;
+    animation: twinkle 3s infinite;
+}
+
+.flip-card-front::after {
+    content: '✦';
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    font-size: 1.2rem;
+    color: #ffd700;
+    opacity: 0.8;
+    animation: twinkle 3s infinite 1.5s;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Adding extra stars to match 4 corners if needed, but usually 2 is balanced. 
+   Screenshot shows 2 distinct ones usually or small dots. 
+   Let's add 2 more small dots for corners? No, let's stick to the 2 stars visible.
+*/
+
+.flip-card-front h3 {
+    margin-top: 1.5rem;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffd700;
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+    /* Illuminated white glow */
+    color: #ffffff;
+}
+
+/* Back Style - Soft Elegant Champagne */
+.flip-card-back {
+    /* Cute Soft Golden Gradient */
+    background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+    color: #1a1a2e;
+    transform: rotateY(180deg);
+    border: 2px solid #fff;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.flip-card-back p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-style: italic;
+}
+
+.small-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* Responsive Fixes - Keep 4 cols as preference but safeguard mobile */
+@media (max-width: 1100px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 900px;
+    }
+}
+
+@media (max-width: 800px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .flip-card {
+        height: 300px;
+    }
+
+    .cards-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-bottom: 4rem;
+    }
+
+    .flip-card {
+        height: 280px;
+    }
+
+    .cards-title {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-wrapper {
+        padding: 1.5rem 1rem 5rem 1rem;
+    }
+
+    .card-icon {
+        font-size: 3rem;
+    }
+
+    .flip-card-front h3 {
+        font-size: 1rem;
+    }
+
+    .flip-card-back p {
+        font-size: 1.5rem;
+    }
+}
+
+/* Force icons on the back to be black/grayscale as requested */
+.flip-card-back .card-icon {
+    filter: grayscale(100%) brightness(0);
+    text-shadow: none;
+    opacity: 0.8;
+}

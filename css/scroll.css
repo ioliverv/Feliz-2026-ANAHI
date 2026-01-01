@@ -1,0 +1,297 @@
+/* Scroll Mechanics and Structure - Cleaned */
+
+#phase-scroll {
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Wrapper Layout and Float Animation */
+.scroll-wrapper {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+  transition: opacity 1.2s ease,
+    transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 20px 0;
+}
+
+#phase-scroll.active .scroll-wrapper {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+  animation: float-scroll 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(255, 215, 0, 0.3));
+}
+
+@keyframes float-scroll {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1);
+  }
+}
+
+/* Button Appearance Animation */
+#phase-scroll.active #scroll-next-btn.show {
+  animation: button-appear 0.6s ease forwards;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+@keyframes button-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Unroll Animation */
+#phase-scroll.active .scroll-body {
+  /* Wait 0.5s, then open smoothly over 2.5s using ease-in-out */
+  animation: unroll-scroll 2.5s ease-in-out forwards;
+  animation-delay: 0.5s;
+  will-change: height, opacity;
+}
+
+@keyframes unroll-scroll {
+  0% {
+    height: 0;
+    max-height: 0;
+    opacity: 0;
+  }
+
+  100% {
+    height: 75vh;
+    max-height: 75vh;
+    opacity: 1;
+  }
+}
+
+/* Scroll Exit Animations */
+#phase-scroll.exiting .scroll-body {
+  animation: roll-up-scroll 1.5s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+#phase-scroll.exiting .scroll-wrapper {
+  animation: scroll-fade-exit 1.5s ease-in-out forwards;
+  animation-delay: 1.2s;
+}
+
+#phase-scroll.exiting {
+  pointer-events: none;
+}
+
+@keyframes roll-up-scroll {
+  0% {
+    height: 75vh;
+    max-height: 75vh;
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    height: 0;
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+  }
+}
+
+@keyframes scroll-fade-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    filter: blur(5px);
+  }
+}
+
+/* Rods Positioning */
+.scroll-rod {
+  width: 110%;
+  height: 25px;
+  position: relative;
+  z-index: 3;
+}
+
+.scroll-rod.top {
+  margin-bottom: -5px;
+}
+
+.scroll-rod.bottom {
+  margin-top: -5px;
+}
+
+/* Rod End Caps Positioning */
+.scroll-rod::before,
+.scroll-rod::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 15px;
+  height: 35px;
+}
+
+.scroll-rod::before {
+  left: -10px;
+}
+
+.scroll-rod::after {
+  right: -10px;
+}
+
+/* The Paper Body Structure */
+.scroll-body {
+  width: 100%;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  will-change: height, opacity;
+  height: 0;
+  max-height: 0;
+  opacity: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  background-clip: padding-box;
+}
+
+/* Shadow Gradients (Structure) - REMOVED */
+.scroll-content::before,
+.scroll-content::after {
+  content: none;
+  display: none;
+}
+
+/* Content Container Structure */
+.scroll-content {
+  padding: 2rem 4rem 3.5rem 4rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 50;
+  pointer-events: auto !important;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  scroll-snap-type: none;
+  background: transparent;
+}
+
+.scroll-content>* {
+  opacity: 1;
+}
+
+.scroll-content h2,
+.scroll-content .scroll-name,
+.scroll-content p {
+  margin-top: 0;
+  text-align: center;
+}
+
+.scroll-content p {
+  text-align: left;
+  /* Override for P only? No, preserved from visual but set here as default */
+  text-align: left;
+}
+
+.scroll-signature {
+  text-align: left;
+  margin-top: 3rem;
+  padding-left: 2rem;
+}
+
+#scroll-next-btn {
+  margin: 3rem auto 0 auto;
+  padding: 12px 35px;
+  opacity: 0;
+  pointer-events: none;
+  display: block;
+  text-align: center;
+  width: fit-content;
+}
+
+/* Floating Elements Base */
+.typing-sparkle {
+  position: absolute;
+  transform: scale(1) translateY(0);
+}
+
+/* Responsive Structural Adjustments */
+@media (max-width: 768px) {
+  .scroll-wrapper {
+    width: 95vw;
+    max-width: none;
+  }
+
+  .scroll-content {
+    padding: 2.5rem 1.5rem 3rem 1.5rem;
+  }
+
+  .scroll-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .scroll-content h3.scroll-name {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .scroll-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+
+  .scroll-signature {
+    padding-right: 0;
+    font-size: 1.8rem;
+    padding-left: 1rem;
+  }
+
+  .scroll-body {
+    max-height: 80vh;
+  }
+
+  #scroll-next-btn {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+    width: 80%;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-content {
+    padding: 2.5rem 1.5rem 2rem 1.5rem;
+  }
+}
